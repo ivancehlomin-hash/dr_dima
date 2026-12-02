@@ -4,100 +4,157 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>С Днем Рождения, Дима! 🎉</title>
+    <!-- Подключаем библиотеку для красивого конфетти -->
+    <script src="https://jsdelivr.net"></script>
     <style>
+        * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 0;
+            padding: 20px;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, #2b1055, #1b1464, #090a0f);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             color: #ffffff;
             text-align: center;
+            overflow: hidden;
+        }
+        /* Плавающие световые пятна на фоне */
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #ff007f, #7f00ff);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            from { transform: translate(-30px, -20px); }
+            to { transform: translate(30px, 20px); }
         }
         .card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
-            padding: 45px 35px;
-            max-width: 460px;
-            width: 90%;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            animation: fadeIn 1s ease-out;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 28px;
+            padding: 45px 30px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
         }
         .emoji {
-            font-size: 64px;
+            font-size: 72px;
             margin-bottom: 10px;
             display: inline-block;
+            cursor: pointer;
+            transition: transform 0.2s;
             animation: bounce 2s infinite;
         }
+        .emoji:hover { transform: scale(1.2) rotate(10deg); }
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-12px); }
         }
         h1 {
-            font-size: 32px;
+            font-size: 34px;
             margin: 10px 0 15px;
-            background: linear-gradient(90deg, #ff9a9e, #fecfef, #a1c4fd);
+            background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffd166);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            font-weight: 800;
         }
         p {
             font-size: 16px;
             line-height: 1.6;
-            color: #d1d5db;
+            color: #e2e8f0;
             margin-bottom: 30px;
         }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
         .download-btn {
-            display: inline-block;
-            background: linear-gradient(90deg, #ff512f, #dd2476);
+            display: block;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
             color: #ffffff;
             text-decoration: none;
             font-size: 18px;
             font-weight: bold;
-            padding: 16px 32px;
+            padding: 16px 28px;
             border-radius: 50px;
-            box-shadow: 0 8px 25px rgba(221, 36, 118, 0.5);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 25px rgba(255, 65, 108, 0.5);
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
         }
         .download-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 30px rgba(221, 36, 118, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 65, 108, 0.75);
         }
-        .download-btn:active {
-            transform: scale(0.98);
+        .confetti-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
         }
+        .confetti-btn:hover { background: rgba(255, 255, 255, 0.22); }
         .hint {
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 13px;
-            color: #9ca3af;
+            color: #94a3b8;
         }
     </style>
 </head>
-<body>
+<body onload="fireConfetti()">
+
+    <div class="glow"></div>
 
     <div class="card">
-        <div class="emoji">🎁</div>
+        <div class="emoji" onclick="fireConfetti()" title="Нажми на меня!">🎂</div>
         <h1>С Днем Рождения, Дима!</h1>
         <p>
-            Пусть в жизни будет больше крутых моментов, верных друзей и поводов для улыбки! 
-            Я подготовил для тебя кое-что особенное — нажми на кнопку ниже, чтобы забрать свой подарок.
+            Желаю нереального драйва, крутых побед и побольше таких же легендарных дней, как сегодня! 
+            Забирай свой главный подарок по кнопке ниже 👇
         </p>
         
-        <!-- Вместо gift.zip впиши название своего архива или прямую ссылку на скачивание -->
-        <a href="gift.zip" download="Подарок_для_Димы.zip" class="download-btn">
-            📥 Скачать подарок
-        </a>
+        <div class="btn-group">
+            <a href="gift.zip" download="Подарок_для_Димы.zip" class="download-btn" onclick="fireConfetti()">
+                🎁 Скачать подарок
+            </a>
+            <button class="confetti-btn" onclick="fireConfetti()">
+                🎉 Запустить салют еще раз
+            </button>
+        </div>
 
-        <div class="hint">Распакуй архив и запусти файл внутри 😉</div>
+        <div class="hint">Распакуй архив на компе и открой файл внутри 😉</div>
     </div>
+
+    <script>
+        function fireConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
 
 </body>
 </html>
